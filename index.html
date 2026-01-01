@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+
+    <!-- Basic styling -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .warning {
+            color: orange;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Expense Tracker</h2>
+
+    <!-- User Inputs -->
+    <input type="text" id="category" placeholder="Category">
+    <input type="number" id="budget" placeholder="Budget Amount">
+    <input type="number" id="expense" placeholder="Expense Amount">
+
+    <button onclick="calculateExpense()">Submit</button>
+
+    <!-- Output Area -->
+    <div id="output" class="result"></div>
+</div>
+
+<!-- JavaScript Logic -->
+<script>
+    /**
+     * Calculates expense and checks budget limit
+     */
+    function calculateExpense() {
+        const category = document.getElementById("category").value;
+        const budget = parseFloat(document.getElementById("budget").value);
+        const expense = parseFloat(document.getElementById("expense").value);
+        const output = document.getElementById("output");
+
+        // Validation
+        if (!category || isNaN(budget) || isNaN(expense) || budget <= 0 || expense <= 0) {
+            output.innerHTML = "⚠ Please enter valid inputs";
+            output.className = "result error";
+            return;
+        }
+
+        const remaining = budget - expense;
+
+        // Display result
+        if (expense > budget) {
+            output.innerHTML =
+                "Category: " + category + "<br>" +
+                "Spent: ₹" + expense + "<br>" +
+                "Remaining: ₹" + remaining + "<br>" +
+                "Status: Over Budget ⚠";
+            output.className = "result warning";
+        } else {
+            output.innerHTML =
+                "Category: " + category + "<br>" +
+                "Spent: ₹" + expense + "<br>" +
+                "Remaining: ₹" + remaining + "<br>" +
+                "Status: Within Budget ✅";
+            output.className = "result";
+        }
+    }
+</script>
+
+</body>
+</html>
